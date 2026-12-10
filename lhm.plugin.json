@@ -1,0 +1,397 @@
+{
+  "identifier": "newodysseyconsulting-zerosdr-mcp",
+  "name": "ZeroSDR",
+  "version": "1.0.0",
+  "description": "Build and measure outbound offers, and search for leads and company signals, in ZeroSDR. ZeroSDR turns a company's website into outbound offers, measures the audience for each one, and finds the people and companies that fit. 14 tools: read and revise offers, measure an offer's audience, search people and companies by filter, read one company's hiring and headcount signals, and keep a search as an ICP of a campaign. The connection cannot launch a campaign or send email.",
+  "author": "New Odyssey",
+  "authorUrl": "https://zerosdr.ai",
+  "homepage": "https://zerosdr.ai",
+  "icon": "https://zerosdr.ai/icon-512.png",
+  "cloudEndpoint": "https://mcp.zerosdr.ai",
+  "category": "business",
+  "tags": [
+    "sales",
+    "outbound",
+    "lead generation",
+    "prospecting",
+    "cold email",
+    "b2b",
+    "icp",
+    "buying signals",
+    "mcp",
+    "oauth"
+  ],
+  "tools": [
+    {
+      "name": "list_offers",
+      "description": "List this customer's saved offer conversations.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_offersArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "create_offer",
+      "description": "Start an offer conversation, optionally from one existing assessment offer. Use a unique request_id.",
+      "inputSchema": {
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "website": {
+            "default": "",
+            "title": "Website",
+            "type": "string"
+          },
+          "countries": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Countries"
+          },
+          "assessment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assessment Id"
+          },
+          "offer_index": {
+            "default": 0,
+            "title": "Offer Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "create_offerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "get_offer",
+      "description": "Read the latest draft, revision, conversation history and measured assessments.",
+      "inputSchema": {
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "title": "get_offerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "discuss_offer",
+      "description": "Build or revise an offer in natural language. Send the current revision and reuse request_id on retry.",
+      "inputSchema": {
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "integer"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "revision",
+          "message",
+          "request_id"
+        ],
+        "title": "discuss_offerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "measure_offer",
+      "description": "Measure the customer's chosen saved offer revision. Uses the assessment allowance; returns an assessment ID. Creates fresh matrix work, without launching campaigns or sending email. Repeat calls reuse that assessment.",
+      "inputSchema": {
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "integer"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "revision"
+        ],
+        "title": "measure_offerArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "get_assessment",
+      "description": "Check measurement progress and read audience counts, fit results and adapted offers.",
+      "inputSchema": {
+        "properties": {
+          "assessment_id": {
+            "title": "Assessment Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assessment_id"
+        ],
+        "title": "get_assessmentArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "list_assessments",
+      "description": "Find existing assessments to use as the starting point for an offer conversation.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_assessmentsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "list_lead_search",
+      "description": "Whether this workspace has lead search, the values its filters accept, its saved lists, the searches it has kept as ICPs, and what a search can be kept on (`campaigns`: key, name, status).",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_lead_searchArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "search_leads",
+      "description": "Find people by filter, 25 a page: name, title, company, location, past title, years in position, at the company and of experience, and whether they changed jobs in the last 90 days. Open pages in order. Filters (all optional unless said): titles and exclude_titles (job title words; a people search needs titles unless company_linkedin_url is given), levels, functions, recent_hires (started in the last 90 days), countries (two-letter codes), states, cities, industries, keywords, exclude_keywords, min_employees, max_employees, min_revenue, max_revenue, company_types, funding_rounds, funded_since, founded_after, founded_before, company_linkedin_url (everyone at one company). Career filters, checked on each page's people after it is found: past_titles, and min_/max_ years_position, years_company, years_experience. Accepted values for levels, functions, industries, company_types and funding_rounds come from list_lead_search.",
+      "inputSchema": {
+        "properties": {
+          "filters": {
+            "additionalProperties": true,
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "search_leadsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "search_companies",
+      "description": "Find companies by filter, 25 a page: name, industry, size, location, website, LinkedIn page and the published lists each is on (indexes: Fortune 500 with its rank, Nasdaq and Nasdaq-100 with the ticker). Filters (all optional unless said): titles and exclude_titles (job title words; a people search needs titles unless company_linkedin_url is given), levels, functions, recent_hires (started in the last 90 days), countries (two-letter codes), states, cities, industries, keywords, exclude_keywords, min_employees, max_employees, min_revenue, max_revenue, company_types, funding_rounds, funded_since, founded_after, founded_before, company_linkedin_url (everyone at one company). Career filters, checked on each page's people after it is found: past_titles, and min_/max_ years_position, years_company, years_experience. Accepted values for levels, functions, industries, company_types and funding_rounds come from list_lead_search.",
+      "inputSchema": {
+        "properties": {
+          "filters": {
+            "additionalProperties": true,
+            "title": "Filters",
+            "type": "object"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "search_companiesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "lookup_company",
+      "description": "Find one company by its name, website or LinkedIn page, with the published lists it is on (indexes: Fortune 500, Nasdaq, Nasdaq-100). Pass its linkedin_url as company_linkedin_url to search_leads to list who works there.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "lookup_companyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "get_company_signals",
+      "description": "One company's headcount, people by department, open jobs, hires of the last 90 days, the published lists it is on (indexes: Fortune 500, Nasdaq, Nasdaq-100), and how each count has changed since ZeroSDR first read the company (growth is null until it has been read twice).",
+      "inputSchema": {
+        "properties": {
+          "company_linkedin_url": {
+            "title": "Company Linkedin Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_linkedin_url"
+        ],
+        "title": "get_company_signalsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "save_search_as_icp",
+      "description": "Keep a people or companies search as an ICP. `target` is a key from list_lead_search's `campaigns` (a standard campaign, or in New Odyssey's own workspace one of its services). The target then takes this search's people as leads beside the ones it already has, sharing its volume between them, and goes on taking people who start a matching job later. Career filters are not part of an ICP. Filters (all optional unless said): titles and exclude_titles (job title words; a people search needs titles unless company_linkedin_url is given), levels, functions, recent_hires (started in the last 90 days), countries (two-letter codes), states, cities, industries, keywords, exclude_keywords, min_employees, max_employees, min_revenue, max_revenue, company_types, funding_rounds, funded_since, founded_after, founded_before, company_linkedin_url (everyone at one company). Career filters, checked on each page's people after it is found: past_titles, and min_/max_ years_position, years_company, years_experience. Accepted values for levels, functions, industries, company_types and funding_rounds come from list_lead_search.",
+      "inputSchema": {
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "filters": {
+            "additionalProperties": true,
+            "title": "Filters",
+            "type": "object"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "filters",
+          "target"
+        ],
+        "title": "save_search_as_icpArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "stop_saved_search",
+      "description": "Stop a saved search feeding its campaign. Leads it already added stay.",
+      "inputSchema": {
+        "properties": {
+          "saved_id": {
+            "title": "Saved Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "saved_id"
+        ],
+        "title": "stop_saved_searchArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ],
+  "prompts": [],
+  "resources": []
+}

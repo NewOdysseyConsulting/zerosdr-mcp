@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.zerosdr/zerosdr",
+  "title": "ZeroSDR",
+  "description": "Build and measure outbound offers, and search for leads and company signals, in ZeroSDR.",
+  "repository": {
+    "url": "https://github.com/NewOdysseyConsulting/zerosdr-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://zerosdr.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zerosdr.ai"
+    }
+  ]
+}
