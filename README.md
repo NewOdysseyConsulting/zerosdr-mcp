@@ -15,9 +15,11 @@ entry (`server.json`) and an agent skill (`skills/zerosdr/`).
 
 ## What an assistant can do
 
-14 tools, each working in the workspace the person approved. Every tool is annotated the MCP way (`readOnlyHint`,
-`destructiveHint`, `idempotentHint`), so a client can tell a read from a change before calling. The connection cannot
-launch a campaign, send an email or buy anything.
+ZeroSDR connects Claude to the workspace you approve. You can research buyers and buying signals, build and measure
+offers, prepare campaign drafts, preview copy, and inspect readiness and outcomes. Launch, copy approval, reply sending
+and attaching saved searches to campaigns require signed-in confirmation in ZeroSDR. A connection can be read-only.
+
+The tables below cover common workflows. See the link above for the full tool inventory.
 
 ### Offers
 
@@ -43,10 +45,22 @@ launch a campaign, send an email or buy anything.
 | `list_lead_search` | Reads | Says whether the workspace has lead search, the values its filters accept and its saved searches |
 | `search_leads` | Reads | Finds people by filter, 25 a page. No email address is returned |
 | `search_companies` | Reads | Finds companies by filter, 25 a page |
+| `search_signals` | Reads | Finds dated buying signals across companies |
 | `lookup_company` | Reads | Finds one company by name, website or LinkedIn page |
 | `get_company_signals` | Reads | Reads one company's headcount, people by department, open jobs and recent hires |
-| `save_search_as_icp` | Changes | Keeps a search as an ICP of a campaign, which then takes leads from it |
+| `save_search_as_icp` | Changes | Prepares a review link to add a saved search to a campaign. A running campaign can contact added leads after approval |
 | `stop_saved_search` | Changes | Stops a saved search feeding its campaign |
+
+### Campaigns and readiness
+
+| Tool | Reads or changes | What it does |
+| --- | --- | --- |
+| `create_campaign_draft` | Changes | Prepares a draft from a finished assessment and selected audience |
+| `get_campaign` | Reads | Returns draft status, targeting and readiness blockers |
+| `preview_campaign_copy` | Reads | Renders example emails and follow-ups |
+| `request_campaign_launch` | Changes | Prepares a signed-in review link. Approval in ZeroSDR starts sending |
+| `get_sending_capacity` | Reads | Reports aggregate mailbox capacity |
+| `get_verified_lead_supply` | Reads | Reports verification counts and import constraints |
 
 Try:
 
@@ -65,9 +79,9 @@ You need a ZeroSDR workspace: [start at zerosdr.ai](https://zerosdr.ai).
 
 ### Claude
 
-1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it **ZeroSDR** and paste `https://mcp.zerosdr.ai`.
-3. Choose **Connect**, sign in to ZeroSDR and choose **Connect workspace**.
+1. In Claude, open **Plugins → Add → Add custom connector** and enter `https://mcp.zerosdr.ai`.
+2. Keep **OAuth** and **Automatic registration (DCR)**, then choose **Add**.
+3. Sign in to ZeroSDR, confirm the workspace shown on the consent screen, then choose **Connect workspace**.
 
 ### Claude Code
 
@@ -102,7 +116,7 @@ npx skills add NewOdysseyConsulting/zerosdr-mcp
 - Transport: Streamable HTTP at `https://mcp.zerosdr.ai`.
 - OAuth discovery: [`/.well-known/oauth-authorization-server`](https://mcp.zerosdr.ai/.well-known/oauth-authorization-server)
   and [`/.well-known/oauth-protected-resource`](https://mcp.zerosdr.ai/.well-known/oauth-protected-resource).
-- Scopes: `offers:write` (read and make changes), `offers:read` (reading only).
+- Scopes: `offers:read`, `offers:write`, `operations:read`, and `operations:write`. The reading-only consent option grants the two read scopes.
 - Privacy: [zerosdr.ai/legal/privacy-policy](https://zerosdr.ai/legal/privacy-policy) · Terms:
   [zerosdr.ai/legal/terms](https://zerosdr.ai/legal/terms)
 

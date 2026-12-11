@@ -1,7 +1,7 @@
 {
   "name": "zerosdr",
   "owner": {
-    "name": "New Odyssey",
+    "name": "New Odyssey Ltd",
     "url": "https://zerosdr.ai"
   },
   "description": "ZeroSDR: outbound offers, audience measurement and lead search for AI assistants.",
@@ -9,7 +9,7 @@
     {
       "name": "zerosdr",
       "source": "./",
-      "description": "Build and measure outbound offers, and search for leads and company signals, in ZeroSDR.",
+      "description": "Build outbound offers, research buyers and company signals, and prepare ZeroSDR campaign drafts in Claude.",
       "category": "Sales",
       "tags": [
         "sales",
@@ -19,5 +19,8 @@
         "mcp"
       ]
     }
-  ]
+  ],
+  "metadata": {
+    "description": "ZeroSDR offers, buyer research, and campaign preparation for Claude."
+  }
 }
