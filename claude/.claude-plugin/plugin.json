@@ -1,0 +1,23 @@
+{
+  "name": "zerosdr",
+  "version": "1.1.0",
+  "description": "Build outbound offers, research buyers and company signals, and prepare ZeroSDR campaign drafts in Claude.",
+  "author": {
+    "name": "New Odyssey Ltd",
+    "url": "https://zerosdr.ai"
+  },
+  "homepage": "https://zerosdr.ai",
+  "repository": "https://github.com/NewOdysseyConsulting/zerosdr-mcp",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "outbound",
+    "lead generation",
+    "prospecting",
+    "cold email",
+    "b2b",
+    "icp",
+    "buying signals",
+    "mcp"
+  ]
+}
