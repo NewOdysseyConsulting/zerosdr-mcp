@@ -6,8 +6,7 @@ the people to contact and runs the email outreach.
 This repository is the public home of ZeroSDR's MCP server, `https://mcp.zerosdr.ai`: how to connect it to Claude,
 ChatGPT, Cursor, Claude Code or any other MCP client, and what an assistant can do with it. The server runs at ZeroSDR;
 nothing here needs to be installed. From one tree it is also a Claude Code plugin and marketplace (`.claude-plugin/`,
-`.mcp.json`), a Cursor plugin (`.cursor-plugin/`, `rules/`), a LobeHub manifest (`lhm.plugin.json`), an MCP registry
-entry (`server.json`) and an agent skill (`skills/zerosdr/`).
+`.mcp.json`) and an agent skill (`skills/zerosdr/`).
 
 - Website: [zerosdr.ai](https://zerosdr.ai) · Pricing: [zerosdr.ai/pricing](https://zerosdr.ai/pricing)
 - Documentation: [zerosdr.ai/developers/mcp](https://zerosdr.ai/developers/mcp)

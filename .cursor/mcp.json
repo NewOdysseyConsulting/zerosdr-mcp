@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "zerosdr": {
-      "type": "http",
-      "url": "https://mcp.zerosdr.ai"
-    }
-  }
-}
