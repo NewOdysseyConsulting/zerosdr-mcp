@@ -68,12 +68,25 @@ Try:
 - "Find heads of finance at UK software companies with 50 to 200 employees."
 - "Which departments is this company hiring in?" (with a company name or LinkedIn page)
 
-## Outreach opt-outs
+## Business contact data and opt-outs
 
-ZeroSDR campaign emails provide an unsubscribe mechanism. Recipients can also ask to stop by replying. When ZeroSDR
-records an opt-out, it suppresses the recipient and stops scheduled campaign follow-ups. Users can review or add
-addresses and domains under **Do-not-contact**. The connector exposes the same controls through `list_suppressions`
-and `add_suppressions`. Keep existing exclusions in place when preparing a campaign or drafting a reply.
+**Sources.** ZeroSDR uses public business websites and professional profiles, customer-supplied contacts, and business
+data from Blitz. Campaign contact workflows can obtain work emails from Blitz or, where configured, MoltSets. The MCP
+people-search tools return professional-profile information such as names, roles and companies. They do not return
+work email addresses. Workspace operations can read contact details already present in the workspace’s replies or CRM
+records when the user grants the relevant access.
+
+**Legal basis.** New Odyssey Ltd relies on legitimate interests to process information about business representatives
+where it determines the purpose, subject to individuals’ rights, as described in our
+[privacy policy](https://zerosdr.ai/legal/privacy-policy). For campaign contact information processed on a customer’s
+instructions, the customer determines the lawful basis for collecting, holding and using it and must obtain consent
+where applicable. A search result does not grant permission to contact someone.
+
+**Removal and outreach opt-outs.** To object to direct marketing or request removal of your contact details, email
+[privacy@zerosdr.ai](mailto:privacy@zerosdr.ai). Recipients can also use the unsubscribe link in a ZeroSDR campaign email
+or reply to ask the sender to stop. Once an opt-out is recorded, ZeroSDR suppresses further campaign sends to that
+address and stops scheduled follow-ups. Customers can review or add addresses and domains under **Do-not-contact** or
+through `list_suppressions` and `add_suppressions`. Keep existing exclusions in place when preparing a campaign or reply.
 
 ## Connect
 

@@ -1,7 +1,7 @@
 {
   "name": "zerosdr",
-  "version": "1.1.1",
-  "description": "Build outbound offers, research buyers and prepare ZeroSDR campaign drafts in Claude. Campaign emails provide unsubscribe controls and ZeroSDR suppresses recorded opt-outs.",
+  "version": "1.1.2",
+  "description": "Research buyers, measure outbound offers and prepare campaign drafts in ZeroSDR. Campaign emails include unsubscribe controls.",
   "author": {
     "name": "New Odyssey Ltd",
     "url": "https://zerosdr.ai"
