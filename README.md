@@ -91,14 +91,6 @@ claude plugin install zerosdr@zerosdr
 
 Or without the plugin: `claude mcp add --transport http zerosdr https://mcp.zerosdr.ai`.
 
-### Cursor
-
-Add to `.cursor/mcp.json` (this repository's own copy works as is):
-
-```json
-{ "mcpServers": { "zerosdr": { "type": "http", "url": "https://mcp.zerosdr.ai" } } }
-```
-
 ### ChatGPT and other clients
 
 Add a remote MCP server (in ChatGPT, a custom connector) with the address `https://mcp.zerosdr.ai` and OAuth as the
