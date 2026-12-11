@@ -21,7 +21,7 @@ Use the ZeroSDR connector at https://mcp.zerosdr.ai. If it is unavailable or OAu
 
 ## Prepare and review campaigns
 
-- Use `create_campaign_draft` with the finished assessment and the agreed ready audience cell. Confirm which audience, mode and budget to use when the request leaves them ambiguous. Supply a unique request ID where the tool accepts one and reuse it for a retry of the same operation.
+- Use `create_campaign_draft` with the finished assessment and the agreed ready audience cell. Confirm which audience, mode and daily budget to use when the request leaves them ambiguous. Send the daily budget in cents. Supply a unique request ID where the tool accepts one and reuse it for a retry of the same operation.
 - Read the draft with `get_campaign`. Report its status and launch blockers. Use `preview_campaign_copy` to inspect example emails and follow-ups.
 - For copy approval, launch or reply sending, use the corresponding review tool when requested and give the user the ZeroSDR approval link. The user completes the action in the app. Report the action as pending until ZeroSDR confirms it.
 - Use `get_sending_capacity` for aggregate mailbox capacity, `get_verified_lead_supply` for verification and import counts, and `get_outcomes` for recorded results. Describe deal amounts as recorded CRM values rather than cash received.
