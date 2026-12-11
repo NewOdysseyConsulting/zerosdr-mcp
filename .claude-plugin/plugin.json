@@ -1,10 +1,9 @@
 {
   "name": "zerosdr",
-  "displayName": "ZeroSDR",
-  "version": "1.0.0",
-  "description": "Build and measure outbound offers, and search for leads and company signals, in ZeroSDR.",
+  "version": "1.1.0",
+  "description": "Build outbound offers, research buyers and company signals, and prepare ZeroSDR campaign drafts in Claude.",
   "author": {
-    "name": "New Odyssey",
+    "name": "New Odyssey Ltd",
     "url": "https://zerosdr.ai"
   },
   "homepage": "https://zerosdr.ai",
@@ -20,9 +19,5 @@
     "icp",
     "buying signals",
     "mcp"
-  ],
-  "icon": "./assets/zerosdr.png",
-  "documentationUrl": "https://zerosdr.ai/developers/mcp",
-  "privacyPolicyUrl": "https://zerosdr.ai/legal/privacy-policy",
-  "termsOfServiceUrl": "https://zerosdr.ai/legal/terms"
+  ]
 }
