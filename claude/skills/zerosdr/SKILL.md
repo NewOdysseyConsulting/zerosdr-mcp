@@ -25,3 +25,10 @@ Use the ZeroSDR connector at https://mcp.zerosdr.ai. If it is unavailable or OAu
 - Read the draft with `get_campaign`. Report its status and launch blockers. Use `preview_campaign_copy` to inspect example emails and follow-ups.
 - For copy approval, launch or reply sending, use the corresponding review tool when requested and give the user the ZeroSDR approval link. The user completes the action in the app. Report the action as pending until ZeroSDR confirms it.
 - Use `get_sending_capacity` for aggregate mailbox capacity, `get_verified_lead_supply` for verification and import counts, and `get_outcomes` for recorded results. Describe deal amounts as recorded CRM values rather than cash received.
+
+## Respect opt-outs
+
+ZeroSDR campaign emails have an unsubscribe mechanism. ZeroSDR suppresses recorded opt-outs and stops their scheduled
+follow-ups. Check `list_suppressions` before proposing outreach to a named recipient or replying. When someone asks to
+stop, use `add_suppressions` if the user requests that you record it, or direct the user to **Do-not-contact** in ZeroSDR.
+Keep opted-out recipients excluded from campaign drafts, saved searches intended for campaigns, and replies.

@@ -68,6 +68,13 @@ Try:
 - "Find heads of finance at UK software companies with 50 to 200 employees."
 - "Which departments is this company hiring in?" (with a company name or LinkedIn page)
 
+## Outreach opt-outs
+
+ZeroSDR campaign emails provide an unsubscribe mechanism. Recipients can also ask to stop by replying. When ZeroSDR
+records an opt-out, it suppresses the recipient and stops scheduled campaign follow-ups. Users can review or add
+addresses and domains under **Do-not-contact**. The connector exposes the same controls through `list_suppressions`
+and `add_suppressions`. Keep existing exclusions in place when preparing a campaign or drafting a reply.
+
 ## Connect
 
 Sign-in is OAuth 2.1 with PKCE: when you connect, the assistant sends you to ZeroSDR to sign in with your usual login,
